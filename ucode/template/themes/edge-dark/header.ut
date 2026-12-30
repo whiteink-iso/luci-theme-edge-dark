@@ -45,7 +45,7 @@
 </head>
 
 <body
-	class="lang_{{ dispatcher.lang }} {{ dispatched?.title ? striptags(dispatched.title) : '' }} {{ ctx.authsession ? 'logged-in' : '' }} {{ length(ctx.path) ? `node-${join('-', ctx.path)}` : 'node-main-login' }}"
+	class="lang_{{ dispatcher.lang }} {{ dispatched?.title ? striptags(dispatched.title) : '' }} {{ ctx.authsession ? 'logged-in' : 'node-main-login' }} {{ length(ctx.path) ? `node-${join('-', ctx.path)}` : 'node-main-login' }}"
 	data-page="{{ entityencode(join('-', ctx.path), true) }}">
 {% if (!blank_page): %}
 	<div class="main">

@@ -555,14 +555,31 @@ input[type=reset] {
 
 /* Modals */
 #modal_overlay {
-	background: rgba(5, 8, 14, 0.78);
+	z-index: 2147483640 !important;
+	background: rgba(5, 8, 14, 0.82);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
 }
 
 .modal {
+	position: relative;
+	z-index: 2147483641;
 	background: var(--bg-surface, #1b2332);
 	color: var(--text-primary, #e2e8f0);
 	border: 1px solid var(--border-default, #2b384e);
+	border-radius: 8px !important;
+	padding: 1.5rem !important;
 	box-shadow: var(--shadow-lg, 0 12px 32px rgba(0, 0, 0, 0.6));
+}
+
+.modal > h4 {
+	padding: 0 0 0.75rem 0 !important;
+	margin: 0 !important;
+	color: var(--text-heading, #f1f5f9);
+}
+
+.modal .alert-message p {
+	text-align: left;
 }
 
 .modal li {
@@ -774,10 +791,14 @@ svg[id$="svg"] {
 	}
 }
 
-/* Login Page (Frosted Dark Glass Card) */
+/* Login Page (Frosted Dark Glass Card + Custom Firmware sysauth Compatibility) */
 .node-main-login .main,
 .node-main-login .main .main-right {
 	background-color: transparent !important;
+}
+
+.node-main-login .main .main-right #maincontent {
+	z-index: 10 !important;
 }
 
 .node-main-login .main .main-right .login-bg {
@@ -785,11 +806,11 @@ svg[id$="svg"] {
 }
 
 .node-main-login .main .main-right #maincontent .container {
-	background: rgba(17, 22, 31, 0.78);
+	background: rgba(17, 22, 31, 0.82);
 	backdrop-filter: blur(14px);
 	-webkit-backdrop-filter: blur(14px);
 	border: 1px solid rgba(255, 255, 255, 0.12);
-	border-radius: 8px;
+	border-radius: 10px;
 	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 
@@ -801,24 +822,126 @@ svg[id$="svg"] {
 	background: none !important;
 }
 
-.node-main-login .main .main-right #maincontent .container .cbi-map .cbi-section .cbi-section-node .cbi-value .cbi-value-field input,
-.node-main-login .main .main-right #maincontent .container .cbi-map .cbi-section .cbi-section-node .cbi-value .cbi-value-field input:focus {
-	color: #f1f5f9;
-	border-bottom: 1px solid rgba(148, 163, 184, 0.35) !important;
+/* Unified Login Inputs (works for both Edge sysauth and custom OEM sysauth like Compal Q10) */
+.node-main-login input[type="text"],
+.node-main-login input[type="password"],
+.node-main-login input[name="luci_username"],
+.node-main-login input[name="luci_password"],
+body:not(.logged-in) input[name="luci_username"],
+body:not(.logged-in) input[name="luci_password"] {
+	display: block;
+	width: 100% !important;
+	height: 2.65rem !important;
+	line-height: 1.5 !important;
+	padding: 0.55rem 0.9rem !important;
+	color: #f1f5f9 !important;
+	background-color: #141b26 !important;
+	background-image: none !important;
+	border: 1px solid #334155 !important;
+	border-radius: 6px !important;
+	box-sizing: border-box !important;
+	text-indent: 0 !important;
+	text-align: left !important;
+	outline: none !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
+.node-main-login input[type="text"]:focus,
+.node-main-login input[type="password"]:focus,
+.node-main-login input[name="luci_username"]:focus,
+.node-main-login input[name="luci_password"]:focus,
+body:not(.logged-in) input[name="luci_username"]:focus,
+body:not(.logged-in) input[name="luci_password"]:focus {
+	color: #ffffff !important;
+	border-color: #5A8DEE !important;
+	box-shadow: 0 0 0 2px rgba(90, 141, 238, 0.28) !important;
+}
+
+/* Preserve icon spacing on Edge's own sysauth form */
+.node-main-login .main .main-right #maincontent .container .cbi-map .cbi-section .cbi-section-node .cbi-value .cbi-value-field input,
 .node-main-login .main .main-right #maincontent .container .cbi-map .cbi-section .cbi-section-node .cbi-value .cbi-value-field input:focus {
-	border-bottom-color: #5A8DEE !important;
+	padding-left: 2.75rem !important;
 }
 
 .node-main-login .main .main-right #maincontent .container .cbi-map .cbi-section .cbi-section-node .cbi-value .cbi-value-field:before {
 	color: #94a3b8;
+	top: 50%;
+	left: 12px;
+	font-size: 1.25rem;
+	transform: translateY(-50%);
 }
 
-.node-main-login .main .main-right #maincontent .container .cbi-page-actions .cbi-button {
+/* Unified Login Buttons (fixes squished height, misaligned margin-left, and mismatched colors) */
+.node-main-login input[type="submit"],
+.node-main-login input[type="reset"],
+.node-main-login button[type="submit"],
+.node-main-login button[type="reset"],
+.node-main-login .cbi-page-actions .cbi-button,
+body:not(.logged-in) form input[type="submit"],
+body:not(.logged-in) form input[type="reset"],
+body:not(.logged-in) form button[type="submit"],
+body:not(.logged-in) form button[type="reset"] {
+	display: block;
+	width: 100% !important;
+	min-height: 2.65rem !important;
+	height: auto !important;
+	line-height: 1.35 !important;
+	padding: 0.65rem 1.25rem !important;
+	margin: 0.65rem 0 0 0 !important;
+	border-radius: 6px !important;
+	font-size: 0.95rem !important;
+	font-weight: 500 !important;
+	text-align: center !important;
+	box-sizing: border-box !important;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.node-main-login input[type="submit"],
+.node-main-login button[type="submit"],
+.node-main-login .cbi-button-apply,
+body:not(.logged-in) form input[type="submit"],
+body:not(.logged-in) form button[type="submit"] {
+	background: #5A8DEE !important;
 	background-color: #5A8DEE !important;
-	border-radius: 4px;
-	box-shadow: 0 4px 14px rgba(90, 141, 238, 0.4);
+	color: #ffffff !important;
+	border: 1px solid #5A8DEE !important;
+	box-shadow: 0 4px 12px rgba(90, 141, 238, 0.35) !important;
+}
+
+.node-main-login input[type="submit"]:hover,
+.node-main-login button[type="submit"]:hover,
+.node-main-login .cbi-button-apply:hover,
+body:not(.logged-in) form input[type="submit"]:hover,
+body:not(.logged-in) form button[type="submit"]:hover {
+	background: #4b7ee0 !important;
+	background-color: #4b7ee0 !important;
+	opacity: 1 !important;
+	top: 0 !important;
+}
+
+.node-main-login input[type="reset"],
+.node-main-login button[type="reset"],
+.node-main-login .cbi-button-reset,
+body:not(.logged-in) form input[type="reset"],
+body:not(.logged-in) form button[type="reset"] {
+	background: rgba(148, 163, 184, 0.14) !important;
+	background-color: rgba(148, 163, 184, 0.14) !important;
+	color: #cbd5e1 !important;
+	border: 1px solid rgba(148, 163, 184, 0.28) !important;
+	box-shadow: none !important;
+}
+
+.node-main-login input[type="reset"]:hover,
+.node-main-login button[type="reset"]:hover,
+.node-main-login .cbi-button-reset:hover,
+body:not(.logged-in) form input[type="reset"]:hover,
+body:not(.logged-in) form button[type="reset"]:hover {
+	background: rgba(148, 163, 184, 0.24) !important;
+	background-color: rgba(148, 163, 184, 0.24) !important;
+	color: #f8fafc !important;
+	opacity: 1 !important;
+	top: 0 !important;
 }
 
 /* Third-Party Plugin Compatibility (OpenClash / PassWall / AdGuardHome / Argon-like widgets) */
