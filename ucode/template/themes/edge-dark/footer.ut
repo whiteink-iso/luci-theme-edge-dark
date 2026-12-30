@@ -1,0 +1,28 @@
+{#
+	Edge Dark is a dark HTML5 theme for LuCI, derived from kiddin9/luci-theme-edge.
+	Licensed to the public under the Apache License 2.0
+-#}
+
+{% if (!blank_page): %}
+				</div>
+				<footer class="mobile-hide">
+					<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">Powered by {{ version.luciname }} ({{ version.luciversion }})</a> /
+					{{ version.distname }} {{ version.distversion }}
+					<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
+				</footer>
+			</div>
+		</div>
+	</div>
+	<script>
+		var luciLocation = {{ sprintf('%J', ctx.path) }};
+	</script>
+	<script type="text/javascript">L.require('menu-edge-dark')</script>
+	<script src="{{ media }}/js/script.js?v=1.0"></script>
+{% else %}
+	<script>
+		var luciLocation = ["Main", "Login"];
+	</script>
+	<script src="{{ media }}/js/script.js?v=1.0"></script>
+{% endif %}
+</body>
+</html>

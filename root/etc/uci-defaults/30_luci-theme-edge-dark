@@ -1,0 +1,23 @@
+#!/bin/sh
+
+# Auto-detect LuCI 18.06 (Lua-only, no ui.js) and switch templates if needed
+if [ -d /usr/lib/lua/luci/view/themes/edge-dark-1806 ]; then
+	IS_1806=0
+	if [ ! -f /www/luci-static/resources/ui.js ]; then
+		IS_1806=1
+	elif [ -f /usr/lib/lua/luci/view/themes/edge/header.htm ] && grep -q "disp.node_childs" /usr/lib/lua/luci/view/themes/edge/header.htm 2>/dev/null; then
+		IS_1806=1
+	fi
+	if [ "$IS_1806" = "1" ]; then
+		cp -f /usr/lib/lua/luci/view/themes/edge-dark-1806/*.htm /usr/lib/lua/luci/view/themes/edge-dark/
+	fi
+fi
+
+# Register EdgeDark theme without overwriting existing Edge light theme
+uci -q batch <<-EOF
+	set luci.themes.EdgeDark=/luci-static/edge-dark
+	commit luci
+EOF
+
+rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache/* /var/luci-indexcache* /var/luci-modulecache/* 2>/dev/null
+exit 0

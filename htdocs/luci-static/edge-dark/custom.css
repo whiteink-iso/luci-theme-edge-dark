@@ -1,0 +1,81 @@
+:root {
+    color-scheme: dark;
+
+    /* Edge Dark Core Surfaces */
+    --bg-base: #11161f;
+    --bg-sidebar: #161d29;
+    --bg-surface: #1b2332;
+    --bg-surface-alt: #1f293b;
+    --bg-surface-hover: #253247;
+    --bg-input: #141b26;
+    --bg-terminal: #0d1117;
+
+    /* Signature Edge Alternating Rows (Dark Adapted) */
+    --row-base: #141b26;
+    --row-blue: #1a2538;
+    --row-blue-hover: #203049;
+    --row-warm: rgba(235, 110, 75, 0.08);
+    --row-warm-hover: rgba(235, 110, 75, 0.14);
+    --row-cbi-alt: rgba(90, 141, 238, 0.09);
+    --row-cbi-alt-hover: rgba(90, 141, 238, 0.15);
+
+    /* Typography */
+    --text-primary: #e2e8f0;
+    --text-heading: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    /* Borders & Shadows */
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-default: #2b384e;
+    --border-strong: #3b4c68;
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+
+    /* Legacy Edge Variables (Dark Mapped) */
+    --main-color: #5A8DEE;
+    --header-bg: #161d29;
+    --header-color: #e2e8f0;
+    --bar-bg: #5e72e4;
+    --menu-bg-color: #161d29;
+    --menu-color: #b8c4d4;
+    --menu-color-hover: #f1f5f9;
+    --main-menu-color: #e2e8f0;
+    --submenu-bg-hover: #222e42;
+    --submenu-bg-hover-active: #5A8DEE;
+
+    --blue: #5A8DEE;
+    --indigo: #7b61ff;
+    --purple: #9b7bf0;
+    --pink: #f4a4b8;
+    --red: #f5536c;
+    --orange: #fb7852;
+    --yellow: #ffd646;
+    --green: #2dce89;
+    --teal: #22d3ee;
+    --cyan: #2bffc6;
+    --white: #f8fafc;
+    --gray: #94a3b8;
+    --gray-dark: #e2e8f0;
+    --light: #94a3b8;
+    --lighter: #232f42;
+    --primary: #5A8DEE;
+    --secondary: #1e293b;
+    --success: #2dce89;
+    --info: #22d3ee;
+    --warning: #fb7852;
+    --danger: #f5536c;
+    --dark: #0f172a;
+    --default: #e2e8f0;
+    --neutral: #1b2332;
+    --darker: #090d14;
+
+    --breakpoint-xs: 0;
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+
+    --font-body: "Google Sans", "Microsoft Yahei", "WenQuanYi Micro Hei", "sans-serif", "Helvetica Neue", "Helvetica", "Hiragino Sans GB";
+}
