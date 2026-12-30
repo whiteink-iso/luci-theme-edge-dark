@@ -4,6 +4,10 @@
 
 return baseclass.extend({
 	__init__: function () {
+		if (!document.body || !document.body.classList.contains('logged-in'))
+			return;
+		if (typeof L !== 'undefined' && L.env && L.env.sessionid === '00000000000000000000000000000000')
+			return;
 		ui.menu.load().then(L.bind(this.render, this));
 	},
 

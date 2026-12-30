@@ -16,8 +16,10 @@
 	<script>
 		var luciLocation = {{ sprintf('%J', ctx.path) }};
 	</script>
+	{% if (ctx.authsession): %}
 	<script type="text/javascript">L.require('menu-edge-dark')</script>
-	<script src="{{ media }}/js/script.js?v=1.0"></script>
+	{% endif %}
+	<script src="{{ media }}/js/script.js?v=1.0.2"></script>
 {% else %}
 	<script>
 		var luciLocation = ["Main", "Login"];

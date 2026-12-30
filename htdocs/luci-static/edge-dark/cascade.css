@@ -4949,6 +4949,13 @@ svg[id$="svg"] {
 	z-index: 10 !important;
 }
 
+.node-main-login .main-right > hr,
+.node-main-login #indicators,
+body:not(.logged-in) .main-right > hr,
+body:not(.logged-in) #indicators {
+	display: none !important;
+}
+
 .node-main-login .main .main-right .login-bg {
 	background-color: #0d1117 !important;
 }

@@ -15,7 +15,9 @@
 	<script>
 		var luciLocation = <%= luci.http.write_json(luci.dispatcher.context.path) %>;
 	</script>
+	<% if luci.dispatcher.context.authsession then %>
 	<script type="text/javascript">L.require('menu-edge-dark')</script>
-	<script src="<%=media%>/js/script.js?v=1.0"></script>
+	<% end %>
+	<script src="<%=media%>/js/script.js?v=1.0.2"></script>
 </body>
 </html>
